@@ -14,6 +14,27 @@
       {% if lang == 'ko' %}<a href="https://github.com/keunhong/keunhong.github.io" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.template_aria | escape }}">Keunhong Park</a> {{ ui.template_prefix | escape }}.{% else %}{{ ui.template_prefix | escape }} <a href="https://github.com/keunhong/keunhong.github.io" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.template_aria | escape }}">Keunhong Park</a>.{% endif %}
       {{ ui.template_thanks | escape }} · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener noreferrer" aria-label="{{ ui.license_aria | escape }}">CC BY-SA 4.0</a>
     </p>
+    {% if jekyll.environment == "production" and site.ga4_measurement_id and site.ga4_measurement_id != empty %}
+    <details class="mt-2 font-sans text-xs text-text-muted leading-relaxed">
+      <summary class="cursor-pointer">{% if lang == 'ko' %}개인정보처리방침 · 방문 통계{% else %}Privacy · Site analytics{% endif %}</summary>
+      <p class="mt-2">
+        {% if lang == 'ko' %}
+          장원익은 사이트 개선을 위해 Google 애널리틱스로 방문 경로, 페이지 조회, 기기 정보와
+          PDF 및 외부 링크 클릭을 분석합니다. 이 과정에서 Google에 이용 정보가 전송되며,
+          방문을 구분하는 데 최대 90일간 유지되는 쿠키를 사용할 수 있습니다. 광고 개인 최적화는 사용하지 않습니다.
+          이 사이트는 브라우저의 추적 금지 및 글로벌 개인정보 보호 신호를 따릅니다.
+          <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 정보 처리 방식</a> ·
+          <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener noreferrer">분석 차단</a>
+        {% else %}
+          Wonik Jang uses Google Analytics to improve this site. Google receives data about referrals,
+          page views, devices and clicks on PDFs and external links. Cookies may distinguish visits for up to 90 days.
+          Ad personalization is off. This site respects Do Not Track and Global Privacy Control signals.
+          <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener noreferrer">How Google uses data</a> ·
+          <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener noreferrer">Opt out</a>
+        {% endif %}
+      </p>
+    </details>
+    {% endif %}
   </div>
 </footer>
 <p id="email-copy-status" class="copy-status no-print" role="status" aria-live="polite" hidden></p>
