@@ -26,6 +26,42 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ ui.logo_alt | escape }}">
+{% if jekyll.environment == "production" and site.ga4_measurement_id and site.ga4_measurement_id != empty %}
+<script>
+(() => {
+  const id = {{ site.ga4_measurement_id | jsonify }};
+  if (!/^G-[A-Z0-9]+$/.test(id) || !['wonik.page', 'www.wonik.page'].includes(location.hostname)
+      || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+  // No analytics cookies by default in the EEA, UK, or Switzerland.
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    region: ['AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI',
+      'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV',
+      'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']
+  });
+  gtag('js', new Date());
+  // Enhanced measurement handles both initial loads and site.js history navigation.
+  // Do not also send page_view on site:pagechange.
+  gtag('config', id, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_expires: 7776000,
+    cookie_update: false
+  });
+
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(tag);
+})();
+</script>
+{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nanum+Gothic:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
