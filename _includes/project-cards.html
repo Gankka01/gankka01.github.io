@@ -5,7 +5,7 @@
   {% if detail %}
   <li>
     <a href="{{ detail.url | relative_url }}" class="project-card no-underline">
-      <img src="{{ entry.card_image | default: entry.image | relative_url }}" alt="" loading="lazy" decoding="async" class="project-card-image block h-full w-full object-cover">
+      <img src="{{ entry.card_image | default: entry.image | relative_url }}{% if entry.image_version %}?v={{ entry.image_version | url_encode }}{% endif %}" alt="" loading="lazy" decoding="async" class="project-card-image block h-full w-full object-cover">
       <span class="project-card-caption">
         <span class="project-card-title font-display font-semibold text-text">{{ detail.title | escape }}</span>
         <span class="project-card-category font-sans text-accent">{{ category[include.lang] | escape }}</span>

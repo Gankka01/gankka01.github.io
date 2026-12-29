@@ -6,36 +6,36 @@ copy:
     cover_alt: The pitch and patterned blue and orange seats seen from the south stand
   ko:
     venue: 수원 월드컵 경기장, 빅버드. 수원 삼성 블루윙즈의 홈 경기장.
-    release: blender로 제작한 모델과 에셋은 시티즈 스카이라인 2에서 배포되었습니다.
+    release: Blender로 제작한 모델과 에셋은 시티즈 스카이라인 2에서 배포되었습니다.
     cover_alt: 남쪽 관중석에서 바라본 경기장과 파란색·주황색 좌석
 downloads:
   - label: Original
     label_ko: 원본
-    size: 324.0 MiB
-    triangles: '3,866,731'
+    size: 193.35 MiB
+    triangles: '3,872,585'
     url: https://drive.google.com/file/d/1d8pV-kaQICqalgsuGqUpH9NkHvHGDl7-/view?usp=drivesdk
   - label: High
     label_ko: 높음
-    size: 91.5 MiB
-    triangles: '399,921'
+    size: 91.88 MiB
+    triangles: '399,087'
     url: https://drive.google.com/file/d/1C7nmZf6HZCO2V_Q0n-V2BqKSJ7IZYWlm/view?usp=drivesdk
   - label: Medium
     label_ko: 중간
-    size: 22.8 MiB
-    triangles: '106,917'
+    size: 23.10 MiB
+    triangles: '106,254'
     url: https://drive.google.com/file/d/1NpE0Ikjp-o1q0eKilb9aOQ1GAx6tzoWn/view?usp=drivesdk
   - label: Low
     label_ko: 낮음
-    size: 6.7 MiB
-    triangles: '33,748'
+    size: 6.78 MiB
+    triangles: '33,726'
     url: https://drive.google.com/file/d/1ahK3D2E3_SPQFuuxn5F3IBDzYsNt4AbL/view?usp=drivesdk
+thumbnail_dir: thumbnails
 gallery:
   - image: overview
     title: Northeast aerial view
     title_ko: 북동쪽 조감도
     alt: An aerial view of the Big Bird model from the northeast, showing the two curved roofs and the pitch
     alt_ko: 북동쪽에서 내려다본 경기장 모델의 두 곡선 지붕과 그라운드
-    source: Mod listing
   - image: northwest-aerial
     title: Northwest aerial view
     title_ko: 북서쪽 조감도
@@ -46,7 +46,6 @@ gallery:
     title_ko: 서쪽 상단 관중석
     alt: The pitch and far stands from the upper tier on the west side
     alt_ko: 서쪽 상단 관중석에서 바라본 그라운드와 맞은편 관중석
-    source: Mod listing
   - image: east-aerial
     title: Southeast aerial view
     title_ko: 남동쪽 조감도
@@ -77,7 +76,6 @@ gallery:
     title_ko: 동쪽 출입구
     alt: The glazed east gate below the stadium's concrete supports
     alt_ko: 콘크리트 기둥 아래 유리로 마감한 동쪽 출입구
-    source: Mod listing
   - image: west-store
     title: West-side team store
     title_ko: 서쪽 구단 매장
@@ -101,8 +99,8 @@ gallery:
   - image: pitch-level
     title: Pitch-level view
     title_ko: 그라운드에서 본 경기장
-    alt: The stadium bowl viewed from near the pitch
-    alt_ko: 그라운드 가까이에서 바라본 경기장 내부
+    alt: The goal, supporters’ banners and blue seats of the north stand seen from pitch level
+    alt_ko: 그라운드에서 바라본 골대와 북쪽 관중석의 응원 걸개, 파란 좌석
   - image: north-seating
     title: North seating detail
     title_ko: 북쪽 관중석 상세
