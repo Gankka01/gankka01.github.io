@@ -648,6 +648,9 @@ html[data-language-transition]::view-transition-new(root) {
   cursor: default;
   transition: transform 420ms cubic-bezier(.22, .61, .36, 1);
 }
+.publication-image img {
+  image-rendering: pixelated;
+}
 .thumbnail-glow::after {
   --publication-glow-width: 16px;
   content: "";
@@ -1021,6 +1024,15 @@ html[lang="ko"] .cv-subheading {
 }
 .cv-entry-meta {
   min-width: 0;
+}
+#education .cv-date {
+  white-space: normal;
+  word-break: keep-all;
+}
+@media (min-width: 48rem), print {
+  #education .cv-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 }
 .cv-list {
   list-style-type: disc;

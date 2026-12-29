@@ -39,7 +39,12 @@
         <p class="cv-date">{% if lang == 'ko' %}{{ school.dates_ko | default: school.dates | escape }}{% else %}{{ school.dates | escape }}{% endif %}</p>
       </div>
     </div>
-    <ul class="cv-list mt-1 text-text-body text-sm"><li>{% if lang == 'ko' %}{{ school.description_ko | default: school.description | escape }}{% else %}{{ school.description | escape }}{% endif %}</li></ul>
+    <ul class="cv-list mt-1 text-text-body text-sm">
+      <li>{% if lang == 'ko' %}{{ school.description_ko | default: school.description | escape }}{% else %}{{ school.description | escape }}{% endif %}</li>
+      {% if school.thesis %}
+      <li><strong class="font-semibold">{{ ui.masters_thesis | escape }}</strong> · <span lang="en">{{ school.thesis | escape }}</span></li>
+      {% endif %}
+    </ul>
   </div>
   {% endfor %}
 </section>

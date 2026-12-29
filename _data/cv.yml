@@ -13,10 +13,11 @@ education:
     degree_ko: 인공지능학과 석사과정
     location: Yongin, South Korea
     location_ko: 대한민국 용인
-    dates: Mar. 2025 – Feb. 2027
-    dates_ko: 2025년 3월 – 2027년 2월
+    dates: Mar. 2025 – Expected Feb. 2027
+    dates_ko: 2025년 3월 – 2027년 2월 졸업 예정
     description: Graduate studies in artificial intelligence at ICNS Lab under the supervision of Prof. Eui-Nam Huh.
     description_ko: ICNS 연구실에서 허의남 교수의 지도 아래 인공지능을 연구하고 있습니다.
+    thesis: Requesting Assistance through Goal Suggestions in Cooperative Multiagent Reinforcement Learning
   - institution: Kangnam University
     institution_ko: 강남대학교
     degree: Bachelor's Degree in Data Science
