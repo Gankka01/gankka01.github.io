@@ -36,23 +36,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - name: Read public subscriber and like counts
+        id: collect
         run: |
-          npm install --prefix "$RUNNER_TEMP/mods" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          # Still record failed observations if the browser dependency is unavailable.
+          npm install --prefix "$RUNNER_TEMP/mods" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1 || echo "::warning::Browser dependency unavailable"
           NODE_PATH="$RUNNER_TEMP/mods/node_modules" node .github/scripts/mod-stats.cjs
-      - name: Save changed counts only
+      - name: Save daily history and any changes to displayed counts
         id: save
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          file=_data/paradox_stats.json
-          if git diff --quiet -- "$file"; then exit 0; fi
-          revision=$(gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
-            -f branch=main -f message="Refresh Paradox Mods counts" \
-            -f sha="$(git rev-parse "HEAD:$file")" -f content="$(base64 -w0 "$file")" \
-            --jq '.commit.sha')
-          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          git add -- _history/paradox_stats.csv
+          if [[ "${{ steps.collect.outcome }}" == success ]]; then
+            git add -- _data/paradox_stats.json
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          publish=false
+          if ! git diff --cached --quiet -- _data/paradox_stats.json; then publish=true; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Record Paradox Mods statistics"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          if [[ "$publish" == true ]]; then
+            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
 
   build:
     needs: mod-stats
@@ -66,6 +75,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.mod-stats.outputs.revision || github.sha }}
+
+      - name: Check mod statistics and daily history offline
+        run: node --test .github/scripts/mod-stats.test.cjs
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1

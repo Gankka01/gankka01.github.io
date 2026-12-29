@@ -1,5 +1,7 @@
 // Run from the repository root. Only public, fully rendered Mod Info counts are used.
 const fs = require('node:fs');
+const { koreaTime, recordDay } = require('./mod-history.cjs');
+const historyFile = '_history/paradox_stats.csv';
 const filename = '_data/paradox_stats.json';
 
 function count(text) {
@@ -31,39 +33,60 @@ async function readMod(context, id) {
 }
 
 async function update(previous, read) {
-  const result = { ...previous };
-  let succeeded = 0;
+  const next = { ...previous };
+  const observations = {};
   for (const id of Object.keys(previous)) {
     if (!/^\d+$/.test(id)) throw Error('Invalid mod ID');
+    let stats;
     try {
-      const stats = await read(id);
-      result[id] = stats;
-      succeeded++;
-      console.log('Mod', id, stats);
+      stats = await read(id);
     } catch {
-      console.warn('::warning::Kept the last verified counts for mod ' + id);
+      stats = null;
     }
+    if (stats) next[id] = stats;
+    observations[id] = { stats, time: koreaTime().time };
   }
-  if (!succeeded) throw Error('No verified counts, keeping the deployed site');
-  return result;
+  return { next, observations };
 }
 
-async function main() {
-  const previous = JSON.parse(fs.readFileSync(filename, 'utf8'));
-  const { chromium } = require('playwright-core');
-  const browser = await chromium.launch({ channel: 'chrome' });
+async function collect(previous) {
+  let browser;
   try {
+    const { chromium } = require('playwright-core');
+    browser = await chromium.launch({ channel: 'chrome' });
     const context = await browser.newContext({ locale: 'en-US' });
     await context.route('**/*', route => {
       const skip = ['font', 'image', 'media'].includes(route.request().resourceType());
       return skip ? route.abort() : route.continue();
     });
-    const next = await update(previous, id => readMod(context, id));
-    if (JSON.stringify(next) !== JSON.stringify(previous)) {
-      fs.writeFileSync(filename, JSON.stringify(next, null, 2) + '\n');
-    }
+    return await update(previous, id => readMod(context, id));
+  } catch {
+    console.warn('::warning::Could not initialize the statistics browser');
+    return update(previous, () => null);
   } finally {
-    await browser.close();
+    await browser?.close().catch(() => {});
+  }
+}
+
+async function main() {
+  const previous = JSON.parse(fs.readFileSync(filename, 'utf8'));
+  const daily = process.env.GITHUB_EVENT_NAME === 'schedule';
+  const date = koreaTime().date;
+  const history = daily && fs.readFileSync(historyFile, 'utf8');
+  const { next, observations } = await collect(previous);
+  for (const [id, { stats }] of Object.entries(observations)) {
+    if (stats) console.log('Mod', id, stats);
+    else console.warn('::warning::Kept the last verified counts for mod ' + id);
+  }
+  if (daily) {
+    const csv = recordDay(history, date, observations);
+    if (csv !== history) fs.writeFileSync(historyFile, csv);
+  }
+  if (!Object.values(observations).some(o => o.stats)) {
+    throw Error('No verified counts, keeping the deployed site');
+  }
+  if (JSON.stringify(next) !== JSON.stringify(previous)) {
+    fs.writeFileSync(filename, JSON.stringify(next, null, 2) + '\n');
   }
 }
 

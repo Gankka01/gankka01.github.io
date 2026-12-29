@@ -58,6 +58,15 @@ the scheduled build when nothing changes. A complete fetch failure leaves
 the published site alone. The browser on a visitor's device never contacts
 Paradox for statistics.
 
+[Daily CSV](_history/paradox_stats.csv) stores a row per KST date and mod,
+including unchanged counts. It lives in the public repository outside the
+generated site. The first observations were taken at 15:00 KST on 2026-12-29
+([initial run](https://github.com/Gankka01/gankka01.github.io/actions/runs/52460792772)).
+Only scheduled checks add subsequent rows. A rerun can fill a failed observation
+but keeps the first successful reading. `failed` means the check returned no
+verified result. `missed` marks dates skipped between runs. Both have empty
+counts, distinct from an observed zero. A history-only commit skips deployment.
+
 To refresh manually, select **Refresh Paradox Mods counts** in the Pages workflow
 on `main`. Normal pushes use the saved numbers unless the commit message includes
 `[refresh-mods]`. Run `node --test .github/scripts/mod-stats.test.cjs` to check
