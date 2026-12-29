@@ -2,6 +2,7 @@
 {% assign project = include.model %}
 {% assign intro = project.copy[lang] %}
 {% assign copy = site.data.model_labels[lang] %}
+{% assign ui = site.data.i18n[lang] %}
 {% assign project_entry = site.data.projects.items | where: 'id', page.page_id | first %}
 {% assign image_dir = '/assets/images/projects/' | append: project_entry.id | append: '/' %}
 
@@ -24,7 +25,9 @@
   <section class="mt-10" aria-labelledby="project-links">
     <h2 id="project-links" class="font-display text-2xl font-semibold text-text">{{ copy.links | escape }}</h2>
     <p class="mt-2 font-sans text-sm">
-      <a href="{{ project.mod_url | escape }}" class="stadium-link inline-flex items-center gap-1.5">
+      <a href="{{ project.mod_url | escape }}" target="_blank" rel="noopener noreferrer"
+         class="stadium-link inline-flex items-center gap-1.5"
+         aria-label="{{ copy.mod | escape }} ({{ ui.opens_new_tab | escape }})">
         {% include icons/globe.html class="w-4 h-4 shrink-0" %}
         <span>{{ copy.mod | escape }}</span>
         <img src="{{ '/assets/icons/cities-skylines-ii.png' | relative_url }}" class="project-service-logo" width="16" height="16" alt="" aria-hidden="true">
@@ -52,7 +55,9 @@
             <td class="whitespace-nowrap py-1.5 pr-1">{{ model.size | escape }}</td>
             <td class="py-1.5 pr-1">{{ model.triangles | escape }}</td>
             <td class="py-1.5">
-              <a href="{{ model.url | escape }}" class="stadium-link inline-flex items-center gap-1.5 whitespace-nowrap" aria-label="{{ copy.drive_link | replace: '%level%', model_label | escape }}">
+              <a href="{{ model.url | escape }}" target="_blank" rel="noopener noreferrer"
+                 class="stadium-link inline-flex items-center gap-1.5 whitespace-nowrap"
+                 aria-label="{{ copy.drive_link | replace: '%level%', model_label | escape }} ({{ ui.opens_new_tab | escape }})">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 shrink-0">
                   <path d="M12 3v12m-4-4 4 4 4-4M4.5 16v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3" />
                 </svg>
