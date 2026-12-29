@@ -85,9 +85,13 @@
       <div id="stadium-gallery-thumbnails" class="stadium-gallery-center stadium-gallery-thumbnails" role="group" aria-label="{{ copy.thumbnails | escape }}">
         {% for shot in project.gallery %}
         {% assign shot_url = image_dir | append: shot.image | append: '.webp' | relative_url | append: '?v=2' %}
+        {% assign thumbnail_url = shot_url %}
+        {% if project.thumbnail_dir %}
+          {% assign thumbnail_url = image_dir | append: project.thumbnail_dir | append: '/' | append: shot.image | append: '.webp' | relative_url %}
+        {% endif %}
         {% if lang == 'ko' %}{% assign shot_title = shot.title_ko %}{% assign shot_alt = shot.alt_ko %}{% else %}{% assign shot_title = shot.title %}{% assign shot_alt = shot.alt %}{% endif %}
         <button type="button" class="stadium-gallery-thumbnail" data-gallery-source="{{ shot_url }}" data-gallery-alt="{{ shot_alt | escape }}" aria-label="{{ copy.thumbnail | replace: '%title%', shot_title | escape }}" aria-controls="stadium-gallery-preview"{% if forloop.first %} aria-current="true"{% endif %}>
-          <img src="{{ shot_url }}" alt="" width="1008" height="567" loading="lazy" decoding="async" draggable="false" class="block aspect-video w-full object-cover">
+          <img src="{{ thumbnail_url }}" alt="" width="256" height="144" loading="lazy" decoding="async" draggable="false" class="block aspect-video w-full object-cover">
         </button>
         {% endfor %}
       </div>

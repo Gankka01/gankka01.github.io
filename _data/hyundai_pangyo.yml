@@ -29,59 +29,155 @@ downloads:
     size: 10.2 MiB
     triangles: '27,147'
     url: https://drive.google.com/file/d/1wrSQ-1zniNPX29wRO0P8og5Fq1iDq7sL/view?usp=drivesdk
+thumbnail_dir: thumbnails
 gallery:
-  - image: office-h
-    title: Office H and the park
-    title_ko: 오피스 H와 서측 공원
-    alt: Aerial view of Office H, the department store roof and the tree-lined paths in the park
-    alt_ko: 오피스 H와 백화점 옥상, 서측 공원의 산책로를 내려다본 모습
-  - image: street
-    title: Street view
-    title_ko: 거리에서 본 백화점
-    alt: Tall brick walls and horizontal bands of windows seen from street level
-    alt_ko: 거리에서 올려다본 높은 벽돌 외벽과 가로로 긴 유리창
-  - image: roof-garden
-    title: Rooftop garden
-    title_ko: 옥상 정원
-    alt: Lawn, trees and a shaded walkway in the rooftop garden
-    alt_ko: 옥상 정원의 잔디와 나무, 그늘이 드리운 산책로
-  - image: sign
-    title: Facade lettering
-    title_ko: 외벽 간판
-    alt: THE HYUNDAI lettering above the windows on the brick facade
-    alt_ko: 유리창 위 벽돌 외벽에 설치한 THE HYUNDAI 간판
-  - image: storefront
-    title: Storefront
-    title_ko: 매장 외관
-    alt: A billboard above the glazed storefront and the row of trees along the sidewalk
-    alt_ko: 매장 유리창 위의 광고판과 보도를 따라 늘어선 가로수
-  - image: seated-figure
-    title: Seated figure
-    title_ko: 앉아 있는 인물 조형물
-    alt: A seated metal figure resting its head on one hand beside the entrance
-    alt_ko: 출입구 옆에서 한 손으로 턱을 괴고 앉아 있는 금속 조형물
-  - image: tube-sculpture
-    title: Tubular sculpture
-    title_ko: 금속관 조형물
-    alt: Curved sculpture assembled from hollow metal tubes, lit from below
-    alt_ko: 속이 빈 금속관으로 만든 곡면 조형물과 아래에서 비추는 조명
-  - image: night-front
-    title: Illuminated facade
-    title_ko: 야간 외벽 조명
-    alt: Vertical strips of light frame two large signs on the department store at dusk
-    alt_ko: 해 질 무렵 백화점의 대형 광고판 양옆을 밝히는 세로 조명
-  - image: night-corner
-    title: Corner at night
-    title_ko: 야간 모퉁이 전경
-    alt: The illuminated corner of the department store seen from the street at night
-    alt_ko: 거리에서 올려다본 백화점 모퉁이와 외벽을 비추는 조명
-  - image: night-side
-    title: Side view at night
-    title_ko: 야간 측면 전경
-    alt: A horizontal line of light runs along the side of the store, with Office H in the background
-    alt_ko: 백화점 측면을 따라 수평으로 이어지는 조명과 뒤쪽의 오피스 H
-  - image: night-aerial
-    title: Night aerial view
-    title_ko: 야간 조감도
-    alt: The department store, rooftop garden and lit windows of Office H seen from above at night
-    alt_ko: 위에서 내려다본 야간 백화점과 옥상 정원, 불이 켜진 오피스 H의 창문
+  - image: 04_park-side
+    title: West park and roof gardens
+    title_ko: 서측 공원과 두 옥상 정원
+    alt: An aerial view across the park paths toward Office H and the two roof gardens
+    alt_ko: 서측 공원의 산책로 너머로 오피스 H와 두 옥상 정원이 보이는 조감도
+  - image: 13_south-approach
+    title: South approach
+    title_ko: 남쪽 거리에서 본 본관
+    alt: The tall stone corner of the main building seen from the south, with an advertisement on each facade
+    alt_ko: 남쪽 거리에서 올려다본 본관의 석재 모서리와 양쪽 외벽의 광고판
+  - image: 03_office-overview
+    title: Office H and the cinema wing
+    title_ko: 오피스 H와 영화관동
+    alt: The cinema wing in front of the vertically striped Office H tower, viewed from the northeast
+    alt_ko: 북동쪽에서 내려다본 영화관동과 그 뒤로 솟은 오피스 H의 수직 패널
+  - image: 16_east-ribbon
+    title: East facade lettering
+    title_ko: 동측 로고와 띠창
+    alt: THE HYUNDAI lettering above a band of windows that reflect the sky
+    alt_ko: 하늘이 비치는 동측 띠창 위의 THE HYUNDAI 입체 글자
+  - image: 20_east-door
+    title: East entrance
+    title_ko: 동측 주출입구
+    alt: Two trees flank the glass entrance canopy beneath a red football boot billboard
+    alt_ko: 붉은 축구화 광고 아래의 유리 차양과 주출입구 양옆 가로수
+  - image: 22_pine
+    title: Pines along the storefront
+    title_ko: 남측 소나무와 쇼윈도
+    alt: Slender pines and low shrubs line the dark shop windows on the south side
+    alt_ko: 남쪽 쇼윈도를 따라 늘어선 소나무와 낮은 관목
+  - image: 29_thinker
+    title: 111 Years After Rodin
+    title_ko: 〈로뎅이후 111년〉
+    alt: A seated metal figure rests its chin on one hand beside the sidewalk
+    alt_ko: 보도 옆 석재 좌대에 걸터앉아 한 손으로 턱을 괸 금속 인물상
+  - image: 24_cinema-signs
+    title: Cinema wing signs
+    title_ko: 영화관동 간판
+    alt: Raised CGV IMAX, Eataly and Kyobo Book Centre signs on the cinema wing
+    alt_ko: 영화관동 외벽에 세로로 배치한 CGV IMAX와 이탈리, 교보문고 간판
+  - image: 25_office-fins
+    title: Office H facade
+    title_ko: 오피스 H 수직 패널
+    alt: White vertical fins of varying widths between the blue windows of Office H
+    alt_ko: 오피스 H의 푸른 창 사이로 폭이 다른 흰색 패널이 이어지는 모습
+  - image: 05_west-walk
+    title: West park promenade
+    title_ko: 서측 공원 산책로
+    alt: A paved path leads past a covered bench and trees along the west side of the complex
+    alt_ko: 가로수와 지붕이 있는 벤치를 지나 백화점 서쪽으로 이어지는 산책로
+  - image: 35_park-overhead
+    title: Park paths from above
+    title_ko: 공원의 산책로와 화단
+    alt: A winding dark path crosses rectangular planting beds and pale paving
+    alt_ko: 직사각형 화단과 밝은 보도 사이를 굽이치며 지나는 짙은색 산책로
+  - image: 37_roof-plan
+    title: Roof plan
+    title_ko: 옥상과 공원 배치
+    alt: A straight-down view of the roof gardens, mechanical plant, tiled plaza and park
+    alt_ko: 수직으로 내려다본 두 옥상 정원과 냉각 설비, 체크무늬 광장, 서측 공원
+  - image: 42_mechanical
+    title: Rooftop cooling units
+    title_ko: 본관 냉각 설비
+    alt: Rows of rooftop cooling units with paired fans and a narrow maintenance railing
+    alt_ko: 본관 옥상에 줄지어 놓인 팬 두 개짜리 냉각 장치와 점검용 난간
+  - image: 41_office-walk
+    title: Office H rooftop walk
+    title_ko: 오피스 H 옥상 산책로
+    alt: A curved timber path between a hedge and the planted edge of the thirteenth-floor roof garden
+    alt_ko: 오피스 H 13층 정원의 생울타리와 화단 사이로 휘어진 나무 산책로
+  - image: 38_sky-garden
+    title: Sky Garden lawn
+    title_ko: 10층 하늘정원 잔디마당
+    alt: The lawn and planted borders of the tenth-floor Sky Garden seen from above the trellis
+    alt_ko: 덩굴 시렁 위에서 내려다본 본관 10층 하늘정원의 잔디와 화단
+  - image: 49_gazebo
+    title: Fifth-floor plaza
+    title_ko: 5층 광장과 원형 쉼터
+    alt: A spherical open-frame seat on the checkerboard paving in front of Office H
+    alt_ko: 오피스 H 앞 체크무늬 바닥 위에 놓인 구형 철제 쉼터
+  - image: 48_curved-window
+    title: Family Garden pavilion
+    title_ko: 패밀리 가든의 곡면 유리
+    alt: The curved glass wall of a pavilion beside the carousel in the Family Garden
+    alt_ko: 패밀리 가든의 둥근 유리 외벽과 왼쪽으로 보이는 회전목마
+  - image: 06_carousel
+    title: Carousel and ticket booth
+    title_ko: 회전목마와 매표소
+    alt: Pale blue horses beneath the ornate white canopy of the carousel, with the ticket booth behind it
+    alt_ko: 흰색 장식 지붕 아래 푸른빛 말들이 놓인 회전목마와 뒤편 매표소
+  - image: 08_front-at-dusk
+    title: Front at dusk
+    title_ko: 해 질 무렵의 정면
+    alt: Warm light outlines the main building as the two street facades fall into shadow
+    alt_ko: 어스름이 내려앉은 본관 양쪽 외벽과 건물 윤곽을 따라 켜진 조명
+  - image: 55_corner-up
+    title: Corner lighting
+    title_ko: 본관 모서리 조명
+    alt: A low-angle view along the illuminated vertical edges of the main building against the blue evening sky
+    alt_ko: 저녁 하늘을 배경으로 본관 모서리를 따라 켜진 수직 조명을 올려다본 모습
+  - image: 67_alpha-illumination
+    title: Alpha H
+    title_ko: 〈알파에이치〉와 바닥 조명
+    alt: Lights at pavement level reveal the openings of the metal tubes that form Alpha H
+    alt_ko: 바닥 조명에 드러난 〈알파에이치〉의 곡면과 촘촘한 금속관 단면
+  - image: 71_park-bend
+    title: Lights along the park path
+    title_ko: 산책로의 굽은 불빛
+    alt: Small pools of light trace the bend in the park path beside the store
+    alt_ko: 백화점 옆 산책로의 굽이를 따라 낮은 보행등이 밝힌 길
+  - image: 73_deck-trellis
+    title: Under the garden trellis
+    title_ko: 하늘정원 덩굴 시렁
+    alt: A lit terrace frames the lawn and deep blue sky through the dark garden trellis
+    alt_ko: 조명이 비치는 테라스에서 검은 덩굴 시렁 너머로 보이는 잔디밭과 저녁 하늘
+  - image: 76_roundabout
+    title: Carousel lights
+    title_ko: 회전목마의 장식 전구
+    alt: A string of warm bulbs follows the scalloped edge of the carousel canopy at night
+    alt_ko: 밤에 회전목마 지붕의 물결 모양 가장자리를 따라 켜진 장식 전구
+  - image: 77_horse
+    title: Carousel horses
+    title_ko: 회전목마의 말과 고삐
+    alt: A close view of white carousel horses with turquoise saddles and bridles
+    alt_ko: 흰색 회전목마에 달린 청록색 안장과 고삐를 가까이서 본 모습
+  - image: 79_cinema-corner
+    title: Cinema wing at dusk
+    title_ko: 영화관동 모서리 조명
+    alt: A glowing ribbon of windows wraps around the cinema wing above the illuminated signs
+    alt_ko: 불을 밝힌 간판 위로 영화관동 모서리를 따라 꺾이는 띠창
+  - image: 09_night-office
+    title: Office H at night
+    title_ko: 야간 오피스 H와 영화관동
+    alt: The cinema wing and the lit office tower viewed from street level at night
+    alt_ko: 밤거리에서 바라본 영화관동과 그 위로 창에 불이 들어온 오피스 H
+  - image: 57_office-lights
+    title: Office window pattern
+    title_ko: 오피스 H 창의 불빛
+    alt: A grid of lit and dark windows breaks up the vertical fins of the office tower at dusk
+    alt_ko: 오피스 H 수직 패널 사이로 불이 켜진 창과 꺼진 창이 교차하는 모습
+  - image: 64_north-canopy
+    title: North entrance at night
+    title_ko: 북측 유리 차양과 조명
+    alt: The store sign and the glass canopy above the illuminated north entrance
+    alt_ko: 야간에 불을 밝힌 북측 출입구의 유리 차양과 위쪽 백화점 로고
+  - image: 50_evening-skyline
+    title: Southeast night view
+    title_ko: 남동쪽 야간 전경
+    alt: An aerial view of the illuminated street facades and Office H beyond the rooftop garden
+    alt_ko: 남동쪽에서 내려다본 백화점의 외벽 조명과 옥상 정원 너머 오피스 H의 야경
