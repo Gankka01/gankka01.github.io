@@ -146,12 +146,12 @@ document.addEventListener('click', (event) => {
   scheduleBottom();
 })();
 
-// Touch feedback never captures scrolling; each thumbnail gets one entrance glow.
+// Touch feedback never captures scrolling. Only project thumbnails glow on entry.
 (() => {
   const touchLayout = matchMedia('(hover: none) and (pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const thumbnailSelector = '.thumbnail-glow';
-  const selector = `${thumbnailSelector}, .profile-portrait`;
+  const selector = `${thumbnailSelector}, .publication-image, .profile-portrait`;
   const timers = new Map();
   const revealedImages = new Set();
   let gesture;
@@ -215,7 +215,7 @@ document.addEventListener('click', (event) => {
     timers.set(element, setTimeout(() => {
       element.classList.remove('is-touch-active');
       timers.delete(element);
-    }, element.matches(thumbnailSelector) ? 500 : 650));
+    }, element.matches('.profile-portrait') ? 650 : 500));
   }, { passive: true });
   document.addEventListener('animationend', (event) => {
     if (event.animationName === 'publication-border-glimpse') event.target.classList.remove('is-scroll-glowing');

@@ -7,10 +7,12 @@
   {% assign image_alt = pub.image_alt %}{% assign venue = pub.venue %}{% assign status = pub.status %}{% assign date = pub.date %}{% assign description = pub.description %}
 {% endif %}
 <article class="publication-row flex flex-col md:flex-row gap-6 py-6" aria-labelledby="pub-{{ pub.id }}">
-  <div class="w-40 md:w-1/5 flex-shrink-0">
+  <div class="publication-figure flex-shrink-0">
     {% if pub.image %}
-    <div class="publication-image thumbnail-glow aspect-square overflow-hidden rounded-lg{% if page.page_id == 'home' %} thumbnail-shadow{% endif %}">
-      <img src="{{ pub.image | relative_url }}" alt="{{ image_alt | escape }}" width="800" height="800" loading="lazy" class="block h-full w-full object-contain">
+    <div class="publication-image aspect-square">
+      <div class="publication-frame">
+        <img src="{{ pub.image | relative_url }}" alt="{{ image_alt | escape }}" width="800" height="800" loading="lazy" class="block h-full w-full object-contain">
+      </div>
     </div>
     {% else %}
     <div class="image-placeholder aspect-square w-full rounded-lg" aria-label="{{ ui.image_placeholder | escape }} {{ pub.image_label | escape }}">

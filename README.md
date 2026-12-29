@@ -10,13 +10,12 @@ The original typography and page structure are retained, with a cool background 
 
 Both pages are published through GitHub Pages.
 
-Home lists PatchMark, the KCC 2026 paper, and KoboNet in reverse chronological order.
-The CV includes all four papers, grouped by publication type, including the ICOIN submission.
-Home displays the selected hand-drawn portrait and the three approved research figures.
+Home lists the papers in reverse chronological order. The CV groups them by publication type.
 The portrait is cropped to a square by the page layout; the original image is preserved.
-Research thumbnails are non-clickable. On hover, their full frame grows by 2% and
-a subtle royal-blue highlight travels around the border. Reduced-motion settings
-replace the animation with a static border.
+Each publication illustration sits in a white pixel frame with a royal-blue card behind it.
+In side-by-side rows, the first line of the title aligns with the front card's top edge.
+Hovering or tapping shifts only the back card from a 4px offset to 6px on each axis.
+The cards stay still with reduced motion. The illustrations have no link action.
 The research-interest paragraph wraps naturally and uses justified alignment.
 The Home CV button opens the current PDF; the navigation CV link opens the web CV.
 Email buttons copy the address and display a confirmation or a readable fallback.
