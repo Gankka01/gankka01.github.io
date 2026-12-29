@@ -146,16 +146,13 @@ document.addEventListener('click', (event) => {
   scheduleBottom();
 })();
 
-// Touch feedback never captures scrolling. Only project thumbnails glow on entry.
+// Touch feedback for non-link illustrations never captures scrolling.
 (() => {
   const touchLayout = matchMedia('(hover: none) and (pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const thumbnailSelector = '.thumbnail-glow';
-  const selector = `${thumbnailSelector}, .publication-image, .profile-portrait`;
+  const selector = '.publication-image, .profile-portrait';
   const timers = new Map();
-  const revealedImages = new Set();
   let gesture;
-  let observer;
 
   function clearFeedback() {
     gesture = null;
@@ -164,28 +161,6 @@ document.addEventListener('click', (event) => {
       element.classList.remove('is-touch-active');
     }
     timers.clear();
-    document.querySelectorAll('.is-scroll-glowing')
-      .forEach((element) => element.classList.remove('is-scroll-glowing'));
-  }
-
-  function observeImages() {
-    observer?.disconnect();
-    clearFeedback();
-    if (!touchLayout.matches || reducedMotion.matches || !('IntersectionObserver' in window)) return;
-    observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || entry.intersectionRatio < .25) continue;
-        const element = entry.target;
-        const key = element.querySelector('img')?.getAttribute('src');
-        observer.unobserve(element);
-        if (revealedImages.has(key)) continue;
-        revealedImages.add(key);
-        if (!element.classList.contains('is-touch-active')) element.classList.add('is-scroll-glowing');
-      }
-    }, { threshold: .25 });
-    document.querySelectorAll(thumbnailSelector).forEach((element) => {
-      if (!revealedImages.has(element.querySelector('img')?.getAttribute('src'))) observer.observe(element);
-    });
   }
 
   document.addEventListener('pointerdown', (event) => {
@@ -208,7 +183,6 @@ document.addEventListener('click', (event) => {
     if (!tap.element.isConnected || reducedMotion.matches || event.timeStamp - tap.started > 650
       || Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 10) return;
     const element = tap.element;
-    element.classList.remove('is-scroll-glowing');
     element.classList.add('is-touch-active');
     clearTimeout(timers.get(element));
     // Keep the thumbnail's hover state for 0.5 s, then ease it back to rest.
@@ -217,15 +191,11 @@ document.addEventListener('click', (event) => {
       timers.delete(element);
     }, element.matches('.profile-portrait') ? 650 : 500));
   }, { passive: true });
-  document.addEventListener('animationend', (event) => {
-    if (event.animationName === 'publication-border-glimpse') event.target.classList.remove('is-scroll-glowing');
-  });
-  document.addEventListener('site:pagechange', observeImages);
-  touchLayout.addEventListener('change', observeImages);
-  reducedMotion.addEventListener('change', observeImages);
+  document.addEventListener('site:pagechange', clearFeedback);
+  touchLayout.addEventListener('change', clearFeedback);
+  reducedMotion.addEventListener('change', clearFeedback);
   addEventListener('pagehide', clearFeedback);
-  addEventListener('pageshow', (event) => { if (event.persisted) observeImages(); });
-  observeImages();
+  addEventListener('pageshow', (event) => { if (event.persisted) clearFeedback(); });
 })();
 
 // One shared bubble for email and profile links, with per-trigger text and color.

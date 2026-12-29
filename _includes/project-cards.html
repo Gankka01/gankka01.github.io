@@ -5,11 +5,11 @@
   {% if detail %}
   <li>
     <a href="{{ detail.url | relative_url }}" class="project-card no-underline">
-      <div class="project-card-image thumbnail-glow thumbnail-shadow aspect-square overflow-hidden bg-surface-muted">
-        <img src="{{ entry.image | relative_url }}" alt="" width="180" height="180" loading="lazy" decoding="async" class="block h-full w-full object-cover object-center">
-      </div>
-      <span class="project-card-title mt-2 block font-display text-base font-semibold text-text">{{ detail.title | escape }}</span>
-      <span class="mt-0.5 block font-sans text-sm text-text-muted">[{{ category[include.lang] | escape }}]</span>
+      <img src="{{ entry.card_image | default: entry.image | relative_url }}" alt="" loading="lazy" decoding="async" class="project-card-image block h-full w-full object-cover">
+      <span class="project-card-caption">
+        <span class="project-card-title font-display font-semibold text-text">{{ detail.title | escape }}</span>
+        <span class="project-card-category font-sans text-accent">{{ category[include.lang] | escape }}</span>
+      </span>
     </a>
   </li>
   {% endif %}

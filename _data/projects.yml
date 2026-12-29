@@ -8,7 +8,9 @@ items:
     category: modeling
     featured: true
     image: /assets/images/projects/suwon-stadium/south-stand.webp
+    card_image: /assets/images/projects/suwon-stadium/pitch-level.webp
   - id: hyundai-pangyo
     category: modeling
     featured: true
     image: /assets/images/projects/hyundai-pangyo/front-aerial.webp
+    card_image: /assets/images/projects/hyundai-pangyo/55_corner-up.webp
