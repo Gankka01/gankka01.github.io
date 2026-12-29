@@ -7,8 +7,9 @@ The original typography and page structure are retained, with a cool background 
 
 - Home: `https://gankka01.github.io/`
 - CV: `https://gankka01.github.io/cv/`
+- Projects: [English](https://wonik.page/projects/) · [한국어](https://wonik.page/ko/projects/)
 
-Both pages are published through GitHub Pages.
+The site is published through GitHub Pages.
 
 Home lists the papers in reverse chronological order. The CV groups them by publication type.
 The portrait is cropped to a square by the page layout; the original image is preserved.
@@ -28,6 +29,9 @@ Email buttons copy the address and display a confirmation or a readable fallback
 | Papers, publication status, buttons, research images | `_data/publications.yml` |
 | Author names and emphasis | `_data/authors.yml` |
 | Education, research, projects, IP, awards, leadership | `_data/cv.yml` |
+| Home and Projects card order, category and cover | `_data/projects.yml` |
+| Model descriptions, links, downloads and galleries | `_data/suwon_stadium.yml`, `_data/hyundai_pangyo.yml` |
+| Shared model layout and bilingual labels | `_includes/model-project.html`, `_data/model_labels.yml` |
 | Home layout | `index.html` |
 | Web CV layout | `cv.html` |
 | PDF CV | `assets/files/Wonik_Jang_CV.pdf` |
@@ -35,6 +39,13 @@ Email buttons copy the address and display a confirmation or a readable fallback
 | Email-copy behavior | `assets/js/site.js` |
 | Colors and spacing | `_tailwind.css` |
 | Credit line | `_includes/footer.html` |
+
+The modeling projects appear oldest first. Pair the English and Korean detail pages
+with the same `page_id` and store the gallery in `assets/images/projects/<page_id>/`.
+Download links point to individual Drive files. Keep the source folders private.
+The small [Cities: Skylines II](https://cdn2.steamgriddb.com/icon/ecf779950797b04af59fb80a6f81aa2c.png)
+and [Drive](https://static.freepnglogo.com/images/all_img/google-drive-icon-2020-1f1c.png)
+icons are served locally from `assets/icons/`.
 
 Set `portrait` and `cv_pdf` in `_config.yml` to the corresponding image and PDF paths.
 For each paper, set `image` and `image_alt` after adding an image under `assets/images/`.

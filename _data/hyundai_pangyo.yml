@@ -1,0 +1,87 @@
+mod_url: https://mods.paradoxplaza.com/mods/173722/Windows
+copy:
+  en:
+    venue: Hyundai Department Store Pangyo, Office H and the park to the west in Seongnam, South Korea.
+    release: 'I modeled the complex in Blender and released it as an asset for Cities: Skylines II.'
+    cover_alt: Daytime view of the department store’s brick facades and rooftop garden, with Office H behind them
+  ko:
+    venue: 경기도 성남시에 있는 현대백화점 판교점과 오피스 H, 서측 공원입니다.
+    release: Blender로 모델을 제작하고 시티즈 스카이라인 2 에셋으로 배포했습니다.
+    cover_alt: 현대백화점 판교점의 벽돌 외벽과 옥상 정원, 뒤편 오피스 H가 보이는 주간 조감도
+downloads:
+  - label: Original
+    label_ko: 원본
+    size: 21.4 MiB
+    triangles: '1,403,081'
+    url: https://drive.google.com/file/d/14fRcwK6EXLD5bAbB8yNDMDQU6wMkwIpW/view?usp=drivesdk
+  - label: High
+    label_ko: 높음
+    size: 16.3 MiB
+    triangles: '339,267'
+    url: https://drive.google.com/file/d/1qCf25spswoCQOfXaKZd_0ifkZp0HDQ0L/view?usp=drivesdk
+  - label: Medium
+    label_ko: 중간
+    size: 11.7 MiB
+    triangles: '112,563'
+    url: https://drive.google.com/file/d/18RrWNa5F0oHy17w4l3siLWxdW7CkdoMN/view?usp=drivesdk
+  - label: Low
+    label_ko: 낮음
+    size: 10.2 MiB
+    triangles: '27,147'
+    url: https://drive.google.com/file/d/1wrSQ-1zniNPX29wRO0P8og5Fq1iDq7sL/view?usp=drivesdk
+gallery:
+  - image: office-h
+    title: Office H and the park
+    title_ko: 오피스 H와 서측 공원
+    alt: Aerial view of Office H, the department store roof and the tree-lined paths in the park
+    alt_ko: 오피스 H와 백화점 옥상, 서측 공원의 산책로를 내려다본 모습
+  - image: street
+    title: Street view
+    title_ko: 거리에서 본 백화점
+    alt: Tall brick walls and horizontal bands of windows seen from street level
+    alt_ko: 거리에서 올려다본 높은 벽돌 외벽과 가로로 긴 유리창
+  - image: roof-garden
+    title: Rooftop garden
+    title_ko: 옥상 정원
+    alt: Lawn, trees and a shaded walkway in the rooftop garden
+    alt_ko: 옥상 정원의 잔디와 나무, 그늘이 드리운 산책로
+  - image: sign
+    title: Facade lettering
+    title_ko: 외벽 간판
+    alt: THE HYUNDAI lettering above the windows on the brick facade
+    alt_ko: 유리창 위 벽돌 외벽에 설치한 THE HYUNDAI 간판
+  - image: storefront
+    title: Storefront
+    title_ko: 매장 외관
+    alt: A billboard above the glazed storefront and the row of trees along the sidewalk
+    alt_ko: 매장 유리창 위의 광고판과 보도를 따라 늘어선 가로수
+  - image: seated-figure
+    title: Seated figure
+    title_ko: 앉아 있는 인물 조형물
+    alt: A seated metal figure resting its head on one hand beside the entrance
+    alt_ko: 출입구 옆에서 한 손으로 턱을 괴고 앉아 있는 금속 조형물
+  - image: tube-sculpture
+    title: Tubular sculpture
+    title_ko: 금속관 조형물
+    alt: Curved sculpture assembled from hollow metal tubes, lit from below
+    alt_ko: 속이 빈 금속관으로 만든 곡면 조형물과 아래에서 비추는 조명
+  - image: night-front
+    title: Illuminated facade
+    title_ko: 야간 외벽 조명
+    alt: Vertical strips of light frame two large signs on the department store at dusk
+    alt_ko: 해 질 무렵 백화점의 대형 광고판 양옆을 밝히는 세로 조명
+  - image: night-corner
+    title: Corner at night
+    title_ko: 야간 모퉁이 전경
+    alt: The illuminated corner of the department store seen from the street at night
+    alt_ko: 거리에서 올려다본 백화점 모퉁이와 외벽을 비추는 조명
+  - image: night-side
+    title: Side view at night
+    title_ko: 야간 측면 전경
+    alt: A horizontal line of light runs along the side of the store, with Office H in the background
+    alt_ko: 백화점 측면을 따라 수평으로 이어지는 조명과 뒤쪽의 오피스 H
+  - image: night-aerial
+    title: Night aerial view
+    title_ko: 야간 조감도
+    alt: The department store, rooftop garden and lit windows of Office H seen from above at night
+    alt_ko: 위에서 내려다본 야간 백화점과 옥상 정원, 불이 켜진 오피스 H의 창문

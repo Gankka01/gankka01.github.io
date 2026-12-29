@@ -8,3 +8,7 @@ items:
     category: modeling
     featured: true
     image: /assets/images/projects/suwon-stadium/south-stand.webp
+  - id: hyundai-pangyo
+    category: modeling
+    featured: true
+    image: /assets/images/projects/hyundai-pangyo/front-aerial.webp

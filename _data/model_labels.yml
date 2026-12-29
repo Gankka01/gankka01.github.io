@@ -1,0 +1,38 @@
+en:
+  links: Links
+  mod: 'Paradox Mods · Cities: Skylines II'
+  downloads: Downloads
+  download_table: Blender model downloads
+  level: Level
+  file_size: File Size
+  triangles: Triangles
+  download: Download
+  drive_link: 'Google Drive: %level% Blender model'
+  gallery: Gallery
+  previous: Previous image
+  next: Next image
+  scroll_left: Scroll thumbnails left
+  scroll_right: Scroll thumbnails right
+  thumbnails: Gallery thumbnails
+  thumbnail: Show %title%
+  scroll_position: Gallery thumbnail scroll position
+  status: Image {current} of {total}. {description}
+ko:
+  links: 링크
+  mod: 패러독스 모드 · 시티즈 스카이라인 2
+  downloads: 다운로드
+  download_table: Blender 모델 다운로드
+  level: 레벨
+  file_size: 파일 크기
+  triangles: 삼각형 수
+  download: 다운로드
+  drive_link: Google Drive에서 %level% Blender 모델 다운로드
+  gallery: 갤러리
+  previous: 이전 사진
+  next: 다음 사진
+  scroll_left: 썸네일 목록을 왼쪽으로 이동
+  scroll_right: 썸네일 목록을 오른쪽으로 이동
+  thumbnails: 갤러리 썸네일
+  thumbnail: '%title% 보기'
+  scroll_position: 갤러리 썸네일 스크롤 위치
+  status: '{total}장 중 {current}번째 사진. {description}'

@@ -4,46 +4,10 @@ copy:
     venue: Suwon World Cup Stadium, also known as Big Bird. Home of Suwon Samsung Bluewings.
     release: 'The model and asset were created in Blender and released for Cities: Skylines II.'
     cover_alt: The pitch and patterned blue and orange seats seen from the south stand
-    links: Links
-    mod: 'Paradox Mods · Cities: Skylines II'
-    downloads: Downloads
-    download_table: Blender model downloads
-    level: Level
-    file_size: File Size
-    triangles: Triangles
-    download: Download
-    drive_link: 'Google Drive: %level% Blender model'
-    gallery: Gallery
-    previous: Previous image
-    next: Next image
-    scroll_left: Scroll thumbnails left
-    scroll_right: Scroll thumbnails right
-    thumbnails: Gallery thumbnails
-    thumbnail: Show %title%
-    scroll_position: Gallery thumbnail scroll position
-    status: Image {current} of {total}. {description}
   ko:
     venue: 수원 월드컵 경기장, 빅버드. 수원 삼성 블루윙즈의 홈 경기장.
     release: blender로 제작한 모델과 에셋은 시티즈 스카이라인 2에서 배포되었습니다.
     cover_alt: 남쪽 관중석에서 바라본 경기장과 파란색·주황색 좌석
-    links: 링크
-    mod: 패러독스 모드 · 시티즈 스카이라인 2
-    downloads: 다운로드
-    download_table: Blender 모델 다운로드
-    level: 레벨
-    file_size: 파일 크기
-    triangles: 삼각형 수
-    download: 다운로드
-    drive_link: Google Drive에서 %level% Blender 모델 다운로드
-    gallery: 갤러리
-    previous: 이전 사진
-    next: 다음 사진
-    scroll_left: 썸네일 목록을 왼쪽으로 이동
-    scroll_right: 썸네일 목록을 오른쪽으로 이동
-    thumbnails: 갤러리 썸네일
-    thumbnail: '%title% 보기'
-    scroll_position: 갤러리 썸네일 스크롤 위치
-    status: '{total}장 중 {current}번째 사진. {description}'
 downloads:
   - label: Original
     label_ko: 원본

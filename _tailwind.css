@@ -873,9 +873,7 @@ html[data-language-transition]::view-transition-new(root) {
   }
 }
 .project-card-title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-wrap: balance;
 }
 html[lang="ko"] .project-card-title {
   font-size: .9rem;
@@ -890,6 +888,44 @@ html[lang="ko"] .project-card-title {
   text-decoration-color: currentColor;
   transform: none;
   transition: none;
+}
+.project-service-logo {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+/* Let the download link take the space it needs on small screens. */
+@media (max-width: 40rem) {
+  .project-download-table {
+    table-layout: auto;
+    font-size: 14px;
+  }
+  .project-download-table thead th {
+    width: auto;
+  }
+  .project-download-table .stadium-link {
+    white-space: nowrap;
+    gap: .28em;
+  }
+}
+@media (max-width: 27rem) {
+  .project-download-table,
+  .project-download-table tbody {
+    font-size: 12px;
+  }
+  .stadium-link svg {
+    width: 15px;
+    height: 15px;
+  }
+  [aria-labelledby="project-links"] .stadium-link {
+    font-size: 14px;
+    gap: .28em;
+  }
+}
+@media (max-width: 24rem) {
+  .cv:has(> article[aria-labelledby="project-title"]) {
+    padding-inline: 12px;
+  }
 }
 .thumbnail-shadow,
 .stadium-image-frame {
