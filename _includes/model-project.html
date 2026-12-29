@@ -26,13 +26,29 @@
     <h2 id="project-links" class="font-display text-2xl font-semibold text-text">{{ copy.links | escape }}</h2>
     <p class="mt-2 font-sans text-sm">
       <a href="{{ project.mod_url | escape }}" target="_blank" rel="noopener noreferrer"
-         class="stadium-link inline-flex items-center gap-1.5"
+         class="stadium-link inline-flex items-center gap-1.5 align-top"
          aria-label="{{ copy.mod | escape }} ({{ ui.opens_new_tab | escape }})">
         {% include icons/globe.html class="w-4 h-4 shrink-0" %}
         <span>{{ copy.mod | escape }}</span>
         <img src="{{ '/assets/icons/cities-skylines-ii.png' | relative_url }}" class="project-service-logo" width="16" height="16" alt="" aria-hidden="true">
       </a>
     </p>
+    {% assign mod_path = project.mod_url | split: '/mods/' | last | split: '/' %}
+    {% assign mod_id = mod_path | first %}
+    {% assign stats = site.data.paradox_stats[mod_id] %}
+    {% if stats.subscribers != nil and stats.likes != nil %}
+    <p class="project-mod-stats font-sans text-text-muted tabular-nums">
+      {% if lang == 'ko' %}
+      <span>구독자 <strong>{{ stats.subscribers }}</strong>명</span>
+      <span aria-hidden="true">·</span>
+      <span>좋아요 <strong>{{ stats.likes }}</strong>개</span>
+      {% else %}
+      <span><strong>{{ stats.subscribers }}</strong> Subscriber{% unless stats.subscribers == 1 %}s{% endunless %}</span>
+      <span aria-hidden="true">·</span>
+      <span><strong>{{ stats.likes }}</strong> Like{% unless stats.likes == 1 %}s{% endunless %}</span>
+      {% endif %}
+    </p>
+    {% endif %}
   </section>
 
   <section class="mt-8 border-t border-border-subtle pt-6" aria-labelledby="project-downloads">

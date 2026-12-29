@@ -876,6 +876,22 @@ html[lang="ko"] .project-card-title {
   height: 1em;
   flex: none;
 }
+.project-mod-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .8em;
+  margin-top: 3px;
+  margin-inline-start: 1.375rem; /* globe plus gap */
+  font-size: 14px;
+  line-height: 1.45;
+}
+.project-mod-stats span {
+  white-space: nowrap;
+}
+.project-mod-stats strong {
+  font-weight: 700;
+}
 /* Let the download link take the space it needs on small screens. */
 @media (max-width: 40rem) {
   .project-download-table {
@@ -902,6 +918,10 @@ html[lang="ko"] .project-card-title {
   [aria-labelledby="project-links"] .stadium-link {
     font-size: 14px;
     gap: .28em;
+  }
+  .project-mod-stats {
+    margin-inline-start: calc(15px + 14px * .28);
+    font-size: 13.5px;
   }
 }
 @media (max-width: 24rem) {

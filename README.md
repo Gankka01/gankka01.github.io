@@ -50,6 +50,19 @@ The small [Cities: Skylines II](https://cdn2.steamgriddb.com/icon/ecf779950797b0
 and [Drive](https://static.freepnglogo.com/images/all_img/google-drive-icon-2020-1f1c.png)
 icons are served locally from `assets/icons/`.
 
+Both languages read the same public Paradox subscriber and like counts from
+`_data/paradox_stats.json`, keyed by the numeric mod ID in each project's URL.
+The Pages workflow checks the English Mod Info panels once a day at 12:00 KST
+(03:00 UTC). It keeps the previous pair if a page fails validation and skips
+the scheduled build when nothing changes. A complete fetch failure leaves
+the published site alone. The browser on a visitor's device never contacts
+Paradox for statistics.
+
+To refresh manually, select **Refresh Paradox Mods counts** in the Pages workflow
+on `main`. Normal pushes use the saved numbers unless the commit message includes
+`[refresh-mods]`. Run `node --test .github/scripts/mod-stats.test.cjs` to check
+the parser and fallback behavior offline.
+
 Set `portrait` and `cv_pdf` in `_config.yml` to the corresponding image and PDF paths.
 For each paper, set `image` and `image_alt` after adding an image under `assets/images/`.
 Empty image fields display a placeholder.

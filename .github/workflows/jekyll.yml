@@ -3,7 +3,14 @@ name: Deploy Jekyll with Tailwind
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 3 * * *' # 12:00 Asia/Seoul (UTC+9)
   workflow_dispatch:
+    inputs:
+      refresh_mods:
+        description: Refresh Paradox Mods counts before building
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,11 +22,50 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  mod-stats:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || inputs.refresh_mods ||
+       contains(github.event.head_commit.message, '[refresh-mods]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read public subscriber and like counts
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mods" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          NODE_PATH="$RUNNER_TEMP/mods/node_modules" node .github/scripts/mod-stats.cjs
+      - name: Save changed counts only
+        id: save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=_data/paradox_stats.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          revision=$(gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
+            -f branch=main -f message="Refresh Paradox Mods counts" \
+            -f sha="$(git rev-parse "HEAD:$file")" -f content="$(base64 -w0 "$file")" \
+            --jq '.commit.sha')
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: mod-stats
+    # Token-authored commits do not trigger a second push build.
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'schedule' || needs.mod-stats.outputs.revision != '')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.mod-stats.outputs.revision || github.sha }}
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -44,6 +90,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
 
   deploy:
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
