@@ -2,7 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { parseStats, update } = require('./mod-stats.cjs');
 
-const { koreaTime, recordDay } = require('./mod-history.cjs');
+const { koreaTime, recordDay, pendingIds } = require('./mod-history.cjs');
+const { discover, mismatches } = require('./mod-pages.cjs');
 const fs = require('node:fs');
 
 const details = 'Mod Info\nID\n168240\nMod ver.\n1.0.3\nSuggested Game Ver.\n1.6.*\n';
@@ -84,4 +85,54 @@ test('skipped days and total outage remain distinct, including across year bound
   assert.deepEqual(rows.slice(2).map(row => row[6]), ['missed','missed','missed','missed','failed','failed']);
   assert.ok(rows.slice(2).every(row => row[4] === '' && row[5] === ''));
   assert.throws(() => recordDay('', '2027-01-01', observations));
+});
+
+test('discover both languages, including brand-new mods, with no external navigation', async () => {
+  const index = prefix => ['Arena', 'Other'].map(name =>
+    '<a href="' + prefix + name + '/?ref=home" class="project-card">See</a>').join('');
+  const detail = '<h1 id="project-title">Arena, West</h1>' +
+    '<a href="https://mods.paradoxplaza.com/mods/99999/Windows">Paradox</a>' +
+    '<p class="project-mod-stats font-sans"><span><strong>1,040</strong> Subscribers</span>' +
+    '<span><strong>0</strong> Likes</span></p>';
+  const pages = {
+    '/projects/': index('/projects/') + '<a href="https://unrelated.example/projects/Test/">x</a>',
+    '/ko/projects/': index('/ko/projects/'),
+    '/projects/Arena/': detail, '/ko/projects/Arena/': detail.replace('1,040', '970'),
+    '/projects/Other/': '<a href="https://notmods.paradoxplaza.com/mods/32/Windows">No</a>',
+    '/ko/projects/Other/': '<h1>Other</h1>',
+  };
+  const visited = [];
+  const mods = await discover(path => { visited.push(path); return pages[path]; });
+  assert.deepEqual(visited.sort(), Object.keys(pages).sort());
+  assert.deepEqual([...mods.keys()], ['99999']);
+  const stats = { subscribers: 1040, likes: 0 };
+  assert.deepEqual(mismatches(mods, { '99999': stats }), ['/ko/projects/Arena/']);
+  const { observations, next } = await update(previous, () => stats, [...mods.keys()]);
+  assert.deepEqual(next, { ...previous, '99999': stats });
+  observations['99999'].name = mods.get('99999').name;
+  const added = lines(recordDay(seed, '2026-12-31', observations));
+  assert.equal(added.length, 3);
+  assert.deepEqual(added.at(-1).slice(2), ['99999', 'Arena， West', '1040', '0', 'ok']);
+  await assert.rejects(discover(() => ''), /No project links/);
+});
+
+test('a backup or repeated request looks up only missing or failed IDs', async () => {
+  const ids = Object.keys(previous);
+  assert.deepEqual(pendingIds(seed, '2026-12-29', ids), []);
+  assert.deepEqual(pendingIds(seed, '2026-12-30', ids), ids);
+  const partial = recordDay(seed, '2026-12-30', {
+    '168240': { time: '12:00:10', stats: { subscribers: 0, likes: 0 } },
+    '173722': { time: '12:00:11', stats: null },
+  });
+  const read = [];
+  const retry = await update(previous, id => {
+    read.push(id);
+    return previous[id];
+  }, pendingIds(partial, '2026-12-30', ids));
+  assert.deepEqual(read, ['173722']);
+  const done = recordDay(partial, '2026-12-30', retry.observations);
+  assert.equal(lines(done).length, 4);
+  assert.deepEqual(lines(done)[2], lines(partial)[2]);
+  assert.deepEqual(pendingIds(done, '2026-12-30', [...ids, '99999']), ['99999']);
+  assert.deepEqual(pendingIds(done, '2026-12-30', ids), []);
 });

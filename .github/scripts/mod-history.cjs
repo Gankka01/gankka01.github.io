@@ -27,13 +27,13 @@ function recordDay(csv, date, observations) {
   for (let day = nextDate(lastDate); day < date; day = nextDate(day)) {
     for (const id of ids) {
       if (rows.some(row => row.startsWith(lastDate + ',') && row.split(',')[2] === id)) {
-        rows.push([day, '', id, projects[id] || id, '', '', 'missed'].join(','));
+        rows.push([day, '', id, projects[id] || observations[id].name || id, '', '', 'missed'].join(','));
       }
     }
   }
   for (const id of ids) {
-    const { stats, time } = observations[id];
-    const row = [date, time, id, projects[id] || id, stats?.subscribers, stats?.likes,
+    const { stats, time, name } = observations[id];
+    const row = [date, time, id, projects[id] || name || id, stats?.subscribers, stats?.likes,
       stats ? 'ok' : 'failed'].join(',');
     const i = rows.findIndex(line => line.startsWith(date + ',') && line.split(',')[2] === id);
     if (i < 0) rows.push(row);
@@ -42,4 +42,18 @@ function recordDay(csv, date, observations) {
   return rows.join('\n') + '\n';
 }
 
-module.exports = { koreaTime, recordDay };
+// Never request a second reading for a mod that already succeeded today.
+function pendingIds(csv, date, ids) {
+  const rows = csv.trimEnd().split(/\r?\n/);
+  if (rows.shift() !== header) throw Error('Unexpected history columns');
+  const done = new Set();
+  for (const row of rows) {
+    const [day, , id, , subscribers, likes, status] = row.split(',');
+    if (day === date && status === 'ok' && /^\d+$/.test(subscribers) && /^\d+$/.test(likes)) {
+      done.add(id);
+    }
+  }
+  return ids.filter(id => !done.has(id));
+}
+
+module.exports = { koreaTime, recordDay, pendingIds };

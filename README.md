@@ -52,20 +52,28 @@ icons are served locally from `assets/icons/`.
 
 Both languages read the same public Paradox subscriber and like counts from
 `_data/paradox_stats.json`, keyed by the numeric mod ID in each project's URL.
-The Pages workflow checks the English Mod Info panels once a day at 12:00 KST
-(03:00 UTC). It keeps the previous pair if a page fails validation and skips
-the scheduled build when nothing changes. A complete fetch failure leaves
-the published site alone. The browser on a visitor's device never contacts
-Paradox for statistics.
+At 12:00 KST an independent ChatGPT task updates `.github/mod-stats-request.txt`
+with the Korean date and a `[daily-mods] YYYY-MM-DD` commit on main. The push
+starts the Pages workflow. It reads both public project lists and detail pages
+without loading analytics or images, then checks the English Paradox Mod Info
+panel once per distinct ID. A new project with the same link and page format
+is discovered automatically. Site visitors never query Paradox for statistics.
+
+At 12:37 KST (03:37 UTC), a GitHub schedule checks for missing or failed
+observations. Both paths skip IDs with a successful reading for that date.
+If a lookup fails, the last verified pair remains on the site. A mismatch
+between the live pages and saved counts also triggers a publish, even when
+the CSV is complete. The deployment checks the public pages again afterwards.
 
 [Daily CSV](_history/paradox_stats.csv) stores a row per KST date and mod,
 including unchanged counts. It lives in the public repository outside the
 generated site. The first observations were taken at 15:00 KST on 2026-12-29
 ([initial run](https://github.com/Gankka01/gankka01.github.io/actions/runs/52460792772)).
-Only scheduled checks add subsequent rows. A rerun can fill a failed observation
+Daily requests and recovery checks add rows. A rerun can fill a failed observation
 but keeps the first successful reading. `failed` means the check returned no
 verified result. `missed` marks dates skipped between runs. Both have empty
-counts, distinct from an observed zero. A history-only commit skips deployment.
+counts, distinct from an observed zero. A history-only commit skips deployment
+when the public pages already match.
 
 To refresh manually, select **Refresh Paradox Mods counts** in the Pages workflow
 on `main`. Normal pushes use the saved numbers unless the commit message includes

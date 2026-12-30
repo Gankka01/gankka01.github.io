@@ -1,6 +1,7 @@
 // Run from the repository root. Only public, fully rendered Mod Info counts are used.
 const fs = require('node:fs');
-const { koreaTime, recordDay } = require('./mod-history.cjs');
+const { koreaTime, recordDay, pendingIds } = require('./mod-history.cjs');
+const { discover, mismatches } = require('./mod-pages.cjs');
 const historyFile = '_history/paradox_stats.csv';
 const filename = '_data/paradox_stats.json';
 
@@ -32,15 +33,16 @@ async function readMod(context, id) {
   }
 }
 
-async function update(previous, read) {
+async function update(previous, read, ids = Object.keys(previous)) {
   const next = { ...previous };
   const observations = {};
-  for (const id of Object.keys(previous)) {
+  for (const id of ids) {
     if (!/^\d+$/.test(id)) throw Error('Invalid mod ID');
     let stats;
     try {
       stats = await read(id);
-    } catch {
+    } catch (error) {
+      console.warn('Mod', id, 'lookup failed:', error.message);
       stats = null;
     }
     if (stats) next[id] = stats;
@@ -49,7 +51,8 @@ async function update(previous, read) {
   return { next, observations };
 }
 
-async function collect(previous) {
+async function collect(previous, ids) {
+  if (!ids.length) return { next: previous, observations: {} };
   let browser;
   try {
     const { chromium } = require('playwright-core');
@@ -59,10 +62,11 @@ async function collect(previous) {
       const skip = ['font', 'image', 'media'].includes(route.request().resourceType());
       return skip ? route.abort() : route.continue();
     });
-    return await update(previous, id => readMod(context, id));
-  } catch {
+    return await update(previous, id => readMod(context, id), ids);
+  } catch (error) {
+    console.warn(error.message);
     console.warn('::warning::Could not initialize the statistics browser');
-    return update(previous, () => null);
+    return update(previous, () => null, ids);
   } finally {
     await browser?.close().catch(() => {});
   }
@@ -70,20 +74,38 @@ async function collect(previous) {
 
 async function main() {
   const previous = JSON.parse(fs.readFileSync(filename, 'utf8'));
-  const daily = process.env.GITHUB_EVENT_NAME === 'schedule';
-  const date = koreaTime().date;
+  const backup = process.env.GITHUB_EVENT_NAME === 'schedule';
+  const daily = backup || process.env.MOD_DAILY === 'true';
+  const { date, time } = koreaTime();
+  if (daily && (time < '12:00:00' || (!backup &&
+      fs.readFileSync('.github/mod-stats-request.txt', 'utf8').trim() !== date))) {
+    console.log('Ignoring early or expired daily request for', date);
+    return;
+  }
   const history = daily && fs.readFileSync(historyFile, 'utf8');
-  const { next, observations } = await collect(previous);
+  const mods = await discover();
+  const ids = Array.from(mods.keys());
+  const pending = daily ? pendingIds(history, date, ids) : ids;
+  for (const [id, mod] of mods) console.log('Published mod', id, mod.pages.map(p => p.path));
+  console.log('KST', date, time, 'pending IDs:', pending);
+  const { next, observations } = await collect(previous, pending);
+  if (daily && date !== koreaTime().date) throw Error('KST date changed during collection');
   for (const [id, { stats }] of Object.entries(observations)) {
+    observations[id].name = mods.get(id).name;
     if (stats) console.log('Mod', id, stats);
     else console.warn('::warning::Kept the last verified counts for mod ' + id);
   }
-  if (daily) {
+  if (daily && pending.length) {
     const csv = recordDay(history, date, observations);
     if (csv !== history) fs.writeFileSync(historyFile, csv);
   }
-  if (!Object.values(observations).some(o => o.stats)) {
+  if (pending.length && !Object.values(observations).some(o => o.stats)) {
     throw Error('No verified counts, keeping the deployed site');
+  }
+  const stale = mismatches(mods, next);
+  if (stale.length && process.env.GITHUB_OUTPUT) {
+    console.log('Pages to update:', stale);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, 'republish=true\n');
   }
   if (JSON.stringify(next) !== JSON.stringify(previous)) {
     fs.writeFileSync(filename, JSON.stringify(next, null, 2) + '\n');
