@@ -19,6 +19,7 @@
           <a href="https://scholar.google.com/citations?user={{ site.google_scholar }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center no-underline" aria-label="{{ ui.scholar_aria | escape }}"><i class="ai ai-google-scholar mr-1.5" aria-hidden="true"></i>{{ ui.scholar | escape }}</a>
           <a href="https://github.com/{{ site.github_username }}" data-tooltip="{{ site.github_username | escape }}" data-tooltip-theme="github" target="_blank" rel="noopener noreferrer" class="github-link inline-flex items-center no-underline" aria-label="{{ ui.github_aria | escape }}">{% include icons/github.html class="w-4 h-4 mr-1.5" %}GitHub</a>
           <button type="button" data-copy-email="{{ site.email | escape }}" class="email-copy inline-flex items-center" aria-label="{{ ui.copy_email | escape }}">{% include icons/envelope.html class="w-4 h-4 mr-1.5" %}{{ ui.email | escape }}</button>
+          <a href="{{ site.linkedin_url | escape }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center no-underline" aria-label="LinkedIn ({{ ui.opens_new_tab | escape }})">{% include icons/linkedin.html class="w-4 h-4 mr-1.5" %}LinkedIn</a>
         </div>
       </div>
     </div>
