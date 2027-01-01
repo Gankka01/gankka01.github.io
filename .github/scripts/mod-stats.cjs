@@ -77,7 +77,8 @@ async function main() {
   const backup = process.env.GITHUB_EVENT_NAME === 'schedule';
   const daily = backup || process.env.MOD_DAILY === 'true';
   const { date, time } = koreaTime();
-  if (daily && (time < '12:00:00' || (!backup &&
+  const earliestTime = backup ? '12:00:00' : '11:12:00';
+  if (daily && (time < earliestTime || (!backup &&
       fs.readFileSync('.github/mod-stats-request.txt', 'utf8').trim() !== date))) {
     console.log('Ignoring early or expired daily request for', date);
     return;
