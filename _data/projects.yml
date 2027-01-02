@@ -15,3 +15,10 @@ items:
     featured: true
     image: /assets/images/projects/hyundai-pangyo/front-aerial.webp
     card_image: /assets/images/projects/hyundai-pangyo/55_corner-up.webp
+  - id: galleria-gwanggyo
+    category: modeling
+    featured: true
+    image_version: '1.0.0'
+    image: /assets/images/projects/galleria-gwanggyo/city-28.webp
+    card_image: /assets/images/projects/galleria-gwanggyo/card-07.webp
+    compact_caption: true

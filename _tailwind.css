@@ -848,6 +848,31 @@ html[lang="ko"] .project-card-title {
     gap: 2px;
   }
 }
+/* Keep short titles clear of the building at narrow card widths. */
+html[lang="en"] .project-card-compact .project-card-title {
+  font-size: min(7.8cqi, 15.5px);
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+@container project-card (max-width: 164px) {
+  .project-card-compact .project-card-caption {
+    bottom: 10px;
+    right: 11px;
+    gap: 2px;
+    padding: 5px 6px;
+  }
+}
+@container project-card (max-width: 149px) {
+  html[lang="en"] .project-card-compact .project-card-title {
+    font-size: min(8.5cqi, 12.7px);
+  }
+}
+@container project-card (max-width: 130px) {
+  .project-card-compact .project-card-caption {
+    bottom: 8px;
+    padding-block: 4px;
+  }
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-card {
     transition: transform 200ms ease, box-shadow 200ms ease;

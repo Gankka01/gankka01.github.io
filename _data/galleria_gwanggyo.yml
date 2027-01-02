@@ -1,0 +1,286 @@
+mod_url: https://mods.paradoxplaza.com/mods/175840/Windows
+copy:
+  en:
+    venue: Galleria Gwanggyo is a department store in Suwon, South Korea.
+    release: 'I modeled the rooftop garden and the glass walkway that wraps around the layered stone façade in Blender and released the building as an asset for Cities: Skylines II.'
+    cover_alt: Warm light shines through the glass walkway of Galleria Gwanggyo against a city skyline at dusk
+    cover_note: This image combines an in-game view of the building with an AI-generated city backdrop.
+  ko:
+    venue: 경기도 수원시에 있는 갤러리아 광교입니다.
+    release: 지층을 닮은 석재 외벽을 감싸는 유리 회랑과 옥상 정원을 Blender로 모델링해 시티즈 스카이라인 2 에셋으로 배포했습니다.
+    cover_alt: 해 질 녘 도심을 배경으로 유리 회랑에 따뜻한 조명이 켜진 갤러리아 광교
+    cover_note: 게임에서 촬영한 건물에 AI로 생성한 도심 배경을 합성했습니다.
+downloads:
+  - label: Original
+    label_ko: 원본
+    size: 26.28 MiB
+    triangles: '1,915,406'
+    url: https://drive.google.com/file/d/1FOvbEu4gSZ0pYGbZfmoy8wewVhaDc8SR/view?usp=drivesdk
+  - label: High
+    label_ko: 높음
+    size: 19.18 MiB
+    triangles: '157,346'
+    url: https://drive.google.com/file/d/1WixI-ZM9Y4HnqSi4C1Qj8A7lJA3TnK2K/view?usp=drivesdk
+  - label: Medium
+    label_ko: 중간
+    size: 15.99 MiB
+    triangles: '33,654'
+    url: https://drive.google.com/file/d/1wZ1lrTqlTXPVPqoA_CbwTvTfDAJVriPi/view?usp=drivesdk
+  - label: Low
+    label_ko: 낮음
+    size: 8.79 MiB
+    triangles: '5,772'
+    url: https://drive.google.com/file/d/1ccinUR3cnb0ZTlGaTNKRsFlk4k-SLSl6/view?usp=drivesdk
+thumbnail_dir: thumbnails
+gallery_aspect: '16:10'
+gallery:
+  - image: '07'
+    title: "Front elevation by day"
+    title_ko: "주간 정면"
+    alt: "Two stretches of glass walkway cross the pale stone front above a row of trees."
+    alt_ko: "나무가 늘어선 건물 정면의 밝은 석재 외벽을 위아래로 가로지르는 유리 회랑"
+  - image: '28'
+    title: "Illuminated corner"
+    title_ko: "불을 밝힌 모서리"
+    alt: "A long illuminated walkway turns the corner between purple and gold walls at night."
+    alt_ko: "보랏빛과 금빛으로 물든 두 벽 사이 모서리를 돌아가는 긴 유리 회랑"
+  - image: '01'
+    title: "Daylight corner overview"
+    title_ko: "낮에 내려다본 모서리"
+    alt: "The glass wraps around two sides above a striped pedestrian plaza."
+    alt_ko: "줄무늬 광장 위로 두 외벽을 감싸는 유리 회랑"
+  - image: '18'
+    title: "From the plaza at dusk"
+    title_ko: "해 질 녘 광장에서"
+    alt: "The lit passages converge above the corner entrance against a blue sky."
+    alt_ko: "푸른 하늘 아래 모서리 출입구 위에서 서로 이어지는 회랑의 불빛"
+  - image: '04'
+    title: "Looking up from the lawn"
+    title_ko: "잔디밭에서 올려다본 외관"
+    alt: "A low view across the grass shows the angular glass projections against the sky."
+    alt_ko: "잔디밭에서 올려다본 하늘을 배경으로 각지게 돌출된 유리 구조"
+  - image: '17'
+    title: "Evening overview"
+    title_ko: "저녁 조감도"
+    alt: "Overhead lighting reveals the shape of the paved plaza around the building at night."
+    alt_ko: "저녁 조명이 건물 둘레의 포장 광장을 비추는 모습"
+  - image: '03'
+    title: "Garden and stone cladding"
+    title_ko: "옥상 정원과 석재 외벽"
+    alt: "The green rooftop and a band of glass stand out against two stone walls."
+    alt_ko: "두 석재 외벽 사이를 가로지르는 유리 띠와 그 위의 초록빛 옥상"
+  - image: '13'
+    title: "Roof and forecourt"
+    title_ko: "옥상과 앞마당"
+    alt: "Rounded patches of lawn contrast with the straight edges of the roof and plaza below."
+    alt_ko: "직선으로 뻗은 지붕과 광장 위에 둥근 잔디밭이 놓인 모습"
+  - image: '27'
+    title: "Night aerial view"
+    title_ko: "야간 조감도"
+    alt: "The lit façades frame the dark rooftop garden in a high oblique view."
+    alt_ko: "높은 곳에서 비스듬히 내려다본 어두운 옥상 정원과 밝게 빛나는 외벽"
+  - image: '08'
+    title: "Side and front elevations"
+    title_ko: "측면과 정면"
+    alt: "Layers of stone continue around the corner from an unbroken wall to the front glazing."
+    alt_ko: "창이 없는 측면에서 유리 회랑이 있는 정면까지 이어지는 외벽의 줄무늬"
+  - image: '10'
+    title: "Rear stonework"
+    title_ko: "후면 석재 무늬"
+    alt: "Bands of gray and brown cladding meet at the rear corner above the trees."
+    alt_ko: "가로수 위로 회색과 갈색의 석재 띠가 만나는 건물 뒤쪽 모서리"
+  - image: '12'
+    title: "Lower walkway from outside"
+    title_ko: "밖에서 본 하부 회랑"
+    alt: "The lower glass passage rises diagonally above arched doorways on the side wall."
+    alt_ko: "측면의 아치형 출입구 위로 비스듬히 올라가는 하부 유리 회랑"
+  - image: '21'
+    title: "Golden side elevation"
+    title_ko: "금빛 측면 전경"
+    alt: "Round windows and a glowing ribbon of glass span the gold-lit side of the store."
+    alt_ko: "금빛 조명을 받은 측면을 가로지르는 유리 회랑과 둥근 창들"
+  - image: '22'
+    title: "Front elevation at night"
+    title_ko: "야간 정면"
+    alt: "The illuminated glass contrasts with the violet front wall and the dark lawn."
+    alt_ko: "보랏빛 정면 외벽과 어두운 잔디밭 사이에서 빛나는 유리 회랑"
+  - image: '26'
+    title: "The edge of the light"
+    title_ko: "조명과 그늘의 경계"
+    alt: "A shadowed side wall meets the illuminated front beneath the rooftop sign."
+    alt_ko: "옥상 간판 아래 어두운 측벽과 조명이 켜진 정면이 맞닿은 모습"
+  - image: '30'
+    title: "Triangular entrance"
+    title_ko: "삼각형 출입구"
+    alt: "A pointed glass entrance rises between rows of arched storefronts."
+    alt_ko: "아치형 매장 사이로 뾰족하게 솟은 삼각 유리 출입구"
+  - image: '29'
+    title: "Three entrance arches"
+    title_ko: "세 개의 아치"
+    alt: "Three adjacent arches frame dark glazed doors beneath the stone tiles."
+    alt_ko: "석재 타일 아래 나란한 세 개의 아치가 감싸는 유리문"
+  - image: '36'
+    title: "Tree-lined path"
+    title_ko: "가로수 산책로"
+    alt: "Trees, bollards and paving lead toward the shaded arcade."
+    alt_ko: "가로수와 볼라드가 그늘진 아치형 통로로 이어지는 보행로"
+  - image: '37'
+    title: "Arcade at night"
+    title_ko: "밤의 아케이드"
+    alt: "Warm spotlights illuminate a row of recessed arched entrances."
+    alt_ko: "따뜻한 조명을 받은 아치형 출입구가 벽 안쪽에 늘어선 모습"
+  - image: '34'
+    title: "Corner canopy"
+    title_ko: "모서리 캐노피"
+    alt: "Vertical fins above the corner entrance cast shadows on the columns."
+    alt_ko: "모서리 출입구 위의 수직 장식과 그 아래 기둥에 드리운 그림자"
+  - image: '40'
+    title: "Ground-floor glazing"
+    title_ko: "1층 유리 벽면"
+    alt: "Full-height windows light the striped forecourt and planted beds after dark."
+    alt_ko: "해가 지고 줄무늬 광장과 화단을 비추는 1층 통유리창"
+  - image: '38'
+    title: "Evening promenade"
+    title_ko: "저녁 산책로"
+    alt: "A tree and bench face a brightly lit walkway beside the store windows."
+    alt_ko: "밝은 매장 창 옆 산책로를 따라 놓인 나무와 벤치"
+  - image: '41'
+    title: "Inside the glazing"
+    title_ko: "유리 너머의 통로"
+    alt: "A handrail and passage floor are visible through triangular panes."
+    alt_ko: "삼각 유리창 너머로 보이는 난간과 통로 바닥"
+  - image: '42'
+    title: "Faceted glass corner"
+    title_ko: "다면 유리 모서리"
+    alt: "Reflections of the sky and spherical lamps appear between the angular frames."
+    alt_ko: "각진 창틀 사이로 하늘이 비치고 둥근 조명이 보이는 유리 모서리"
+  - image: '45'
+    title: "Projecting glass bay"
+    title_ko: "돌출된 유리 공간"
+    alt: "A rounded cluster of triangular panes projects from the patterned stone wall."
+    alt_ko: "무늬가 있는 석재 벽 밖으로 둥글게 돌출된 삼각 유리 패널들"
+  - image: '46'
+    title: "Switchback in glass"
+    title_ko: "방향을 바꾸는 회랑"
+    alt: "The glass walkway doubles back below a line of circular windows."
+    alt_ko: "둥근 창 아래에서 방향을 꺾어 되돌아가는 유리 회랑"
+  - image: '47'
+    title: "Façade lettering"
+    title_ko: "외벽 로고"
+    alt: "Raised Galleria lettering casts a shadow on pale triangular tiles."
+    alt_ko: "밝은 삼각 타일에 그림자를 드리우는 갤러리아 입체 로고"
+  - image: '48'
+    title: "Circular windows"
+    title_ko: "원형 창"
+    alt: "Three round windows punctuate the pattern of triangular stone tiles."
+    alt_ko: "삼각 석재 타일 무늬 사이에 나란히 놓인 세 개의 원형 창"
+  - image: '50'
+    title: "Under the glass corner"
+    title_ko: "유리 모서리 아래에서"
+    alt: "A view straight up shows the steel frame beneath the projecting glass."
+    alt_ko: "돌출된 유리 구조를 바로 아래에서 올려다본 철골 프레임"
+  - image: '51'
+    title: "Sign after dark"
+    title_ko: "밤에 빛나는 로고"
+    alt: "White lettering and three glowing windows stand out against the violet wall."
+    alt_ko: "보라색 벽 위에 밝게 빛나는 흰색 로고와 세 개의 창"
+  - image: '52'
+    title: "Night corner detail"
+    title_ko: "야간 모서리 세부"
+    alt: "Dark diagonal frames cross the violet and amber light inside the glass corner."
+    alt_ko: "유리 모서리 안쪽의 보랏빛과 주황빛을 가로지르는 짙은 대각선 창틀"
+  - image: '53'
+    title: "Windows over the walkway"
+    title_ko: "회랑 위의 창들"
+    alt: "Two rows of round windows meet above a lit glass projection."
+    alt_ko: "불이 켜진 돌출 유리 구조 위로 두 줄의 원형 창이 만나는 모습"
+  - image: '54'
+    title: "Lit passage"
+    title_ko: "불을 밝힌 통로"
+    alt: "Warm light reveals the inclined path behind the triangular glass panels."
+    alt_ko: "삼각 유리 패널 뒤로 따뜻한 조명에 드러난 경사진 통로"
+  - image: '56'
+    title: "Upper gallery at dusk"
+    title_ko: "해 질 녘 상부 회랑"
+    alt: "The long upper gallery glows beneath the dark blue evening sky."
+    alt_ko: "짙푸른 저녁 하늘 아래 길게 뻗어 빛나는 상부 유리 회랑"
+  - image: '57'
+    title: "Rooftop plan view"
+    title_ko: "수직으로 본 옥상"
+    alt: "A straight-down view shows the paths, planting and equipment around the central lawn."
+    alt_ko: "중앙 잔디밭 주위의 산책로와 식재, 옥상 설비를 수직으로 내려다본 모습"
+  - image: '58'
+    title: "Rooftop from above"
+    title_ko: "옥상 정원 전경"
+    alt: "A paved path loops around the lawn between rooftop structures."
+    alt_ko: "옥상 건물 사이로 잔디밭을 감싸며 이어지는 포장 산책로"
+  - image: '59'
+    title: "Concentric lawns"
+    title_ko: "동심원 잔디밭"
+    alt: "Overlapping circles mark the lawn beside the spiral hedges."
+    alt_ko: "나선형 생울타리 옆 잔디밭에 겹쳐진 여러 동심원 무늬"
+  - image: '60'
+    title: "Spiral hedges"
+    title_ko: "나선형 생울타리"
+    alt: "Three trimmed hedges curl into spirals beside a curved bench."
+    alt_ko: "곡선 벤치 옆에서 나선형으로 감기는 세 개의 생울타리"
+  - image: '63'
+    title: "Rooftop fans"
+    title_ko: "옥상 환기 설비"
+    alt: "Large circular fans sit behind a metal safety railing."
+    alt_ko: "금속 안전 난간 안쪽에 설치된 대형 원형 환기팬"
+  - image: '65'
+    title: "Flower border"
+    title_ko: "옥상 꽃밭"
+    alt: "Orange and white flowers line the edge of a rooftop seating area."
+    alt_ko: "옥상 쉼터의 가장자리를 따라 핀 주황색과 흰색 꽃"
+  - image: '67'
+    title: "Garden above the glass"
+    title_ko: "유리 회랑 위 정원"
+    alt: "A narrow flower bed runs along the roof edge above the faceted glass corner."
+    alt_ko: "여러 면으로 꺾인 유리 모서리 위로 옥상 가장자리를 따라 이어진 꽃밭"
+  - image: '68'
+    title: "Garden pavilion at night"
+    title_ko: "야간 옥상 정원"
+    alt: "Lit pavilion windows overlook the dark rooftop lawn and path."
+    alt_ko: "불을 켠 옥상 건물의 창 앞에 펼쳐진 어두운 잔디밭과 산책로"
+  - image: '69'
+    title: "Stepped seating"
+    title_ko: "계단식 좌석"
+    alt: "White globe lights hang above a tiered seating area with blue cushions."
+    alt_ko: "파란 방석이 놓인 계단식 좌석 위에 매달린 흰색 구형 조명"
+  - image: '71'
+    title: "Glass floor"
+    title_ko: "유리 바닥 산책로"
+    alt: "A curved handrail follows the transparent floor above the lawn."
+    alt_ko: "잔디밭이 내려다보이는 투명 바닥과 나란히 휘어지는 난간"
+  - image: '73'
+    title: "Reading area"
+    title_ko: "서가 옆 휴식 공간"
+    alt: "A sunlit passage separates the glass wall from the shaded bookshelves."
+    alt_ko: "유리 벽과 그늘진 서가 사이로 햇빛이 드는 통로"
+  - image: '74'
+    title: "Shopfront walkway"
+    title_ko: "매장 앞 회랑"
+    alt: "A bright shop window faces the glass lattice across a wood-floored passage."
+    alt_ko: "나무 바닥 통로를 사이에 두고 마주 보는 밝은 쇼윈도와 격자 유리 벽"
+  - image: '77'
+    title: "Interior from the outside"
+    title_ko: "외부에서 본 실내"
+    alt: "The lit interior is visible through a web of black frames at night."
+    alt_ko: "밤에 검은 창틀 사이로 보이는 밝은 실내"
+  - image: '78'
+    title: "Waterfront mural"
+    title_ko: "물가의 야경 벽화"
+    alt: "A waterfront night scene fills the wall behind wooden benches."
+    alt_ko: "나무 벤치 뒤쪽 벽을 가득 채운 물가의 야경"
+  - image: '79'
+    title: "Pendant lights"
+    title_ko: "구형 펜던트 조명"
+    alt: "Globe lights hang beside the glass wall and stepped seats at night."
+    alt_ko: "밤의 유리 벽과 계단식 좌석 곁에 매달린 둥근 조명들"
+  - image: '80'
+    title: "Escalator beside the glass"
+    title_ko: "유리 벽 옆 에스컬레이터"
+    alt: "The escalator rises between a geometric glass wall and a warm wood-paneled wall."
+    alt_ko: "기하학적인 유리 벽과 따뜻한 색의 목재 벽 사이로 올라가는 에스컬레이터"

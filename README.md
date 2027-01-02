@@ -30,7 +30,7 @@ Email buttons copy the address and display a confirmation or a readable fallback
 | Author names and emphasis | `_data/authors.yml` |
 | Education, research, projects, IP, awards, leadership | `_data/cv.yml` |
 | Home and Projects card order, category, card photo and detail cover | `_data/projects.yml` |
-| Model descriptions, links, downloads and galleries | `_data/suwon_stadium.yml`, `_data/hyundai_pangyo.yml` |
+| Model descriptions, links, downloads and galleries | `_data/suwon_stadium.yml`, `_data/hyundai_pangyo.yml`, `_data/galleria_gwanggyo.yml` |
 | Shared model layout and bilingual labels | `_includes/model-project.html`, `_data/model_labels.yml` |
 | Home layout | `index.html` |
 | Web CV layout | `cv.html` |
@@ -52,7 +52,7 @@ icons are served locally from `assets/icons/`.
 
 Both languages read the same public Paradox subscriber and like counts from
 `_data/paradox_stats.json`, keyed by the numeric mod ID in each project's URL.
-At 12:00 KST an independent ChatGPT task updates `.github/mod-stats-request.txt`
+At 11:12 KST an independent ChatGPT task updates `.github/mod-stats-request.txt`
 with the Korean date and a `[daily-mods] YYYY-MM-DD` commit on main. The push
 starts the Pages workflow. It reads both public project lists and detail pages
 without loading analytics or images, then checks the English Paradox Mod Info
